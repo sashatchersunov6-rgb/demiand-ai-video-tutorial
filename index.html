@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Болванка → видео · DEMIAND</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой туториал простыми словами, как витрина DEMIAND ночью
+   IDEA: монтажный стол — слева белая болванка, справа готовый кадр
+   PICTURE: живые сравнения «болванка → ролик» на первом экране и в разборах
+   COLOUR and TYPE: тёмная тема demiand.ru — #181818, карточки #232323, красный #EE252C; Unbounded + Inter
+   LAYOUT: экраны-слайды на всю высоту, листаются колесом, стрелками и кнопками */
+:root{color-scheme:dark;--bg:#181818;--card:#232323;--card2:#2c2c2c;--line:#343434;--ink:#f8f7f7;--muted:#a6a6a6;--red:#ee252c;--red2:rgba(238,37,44,.18);--r:24px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+a:hover{color:#fff;text-decoration-thickness:2px}
+h1,h2,h3{font-family:Unbounded,Helvetica,sans-serif;font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,60px);line-height:1.05}
+h2{font-size:clamp(28px,3.4vw,46px);line-height:1.08}
+h3{font-size:clamp(18px,1.6vw,22px);line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(17px,1.4vw,20px);color:#dcdcdc;max-width:62ch}
+.muted{color:var(--muted)}
+.red{color:var(--red)}
+/* верхняя панель */
+.bar{position:fixed;inset:0 0 auto 0;height:64px;z-index:20;display:flex;align-items:center;gap:16px;padding:0 max(3vw,16px);background:rgba(24,24,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid #262626}
+.bar img{height:20px;width:auto}
+.bar .ttl{flex:1;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .cnt{font:500 14px Unbounded,sans-serif;white-space:nowrap}
+.btn{appearance:none;border:0;cursor:pointer;font:500 15px Inter,sans-serif;color:#fff;background:var(--red);border-radius:16px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{background:#ff3b41}
+.btn.ghost{background:var(--red2)}
+.btn.ghost:hover{background:rgba(238,37,44,.32)}
+.btn.icon{padding:0;width:44px;justify-content:center}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.prog{position:fixed;left:0;top:64px;height:3px;background:var(--red);z-index:21;width:0;transition:width .3s}
+/* экраны */
+.s{min-height:100vh;scroll-snap-align:start;padding:96px max(5vw,16px) 56px;display:flex;align-items:center}
+.w{width:100%;max-width:1240px;margin:0 auto;display:grid;gap:28px}
+.lab{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:15px}
+.lab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border-radius:var(--r);padding:24px;display:grid;gap:10px;align-content:start}
+.card.red{background:var(--red2)}
+.card .k{font:600 34px Unbounded,sans-serif;color:var(--red);line-height:1}
+.card p{color:#d6d6d6}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.list li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:7px;background:var(--red2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ee252c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.list.x li::before{background:var(--card2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6a6a6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/12px no-repeat}
+.steps{counter-reset:st;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:18px;padding:14px 18px}
+.steps li::before{content:counter(st);width:40px;height:40px;border-radius:12px;background:var(--red);display:grid;place-items:center;font:600 17px Unbounded,sans-serif}
+.steps b{font-weight:600}
+kbd{font:500 14px "JetBrains Mono",monospace;background:#111;border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+/* видео */
+.vid{position:relative;background:#0e0e0e;border-radius:var(--r);overflow:hidden}
+.vid video{display:block;width:100%;height:auto}
+.vid .snd{position:absolute;right:12px;bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#ddd}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding:0 4px}
+.strip video{border-radius:16px;height:min(36vh,400px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto;background:#0e0e0e}
+.sub{font:400 clamp(20px,2vw,28px)/1.25 Unbounded,Helvetica,sans-serif;color:#e4e4e4;max-width:24ch}
+.card.red{color:var(--ink)}
+.vid .snd{background:rgba(0,0,0,.6)}
+.vid .snd:hover{background:rgba(0,0,0,.8)}
+/* формула */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr);gap:14px;align-items:stretch}
+.eq .op{display:grid;place-items:center;font:600 36px Unbounded,sans-serif;color:var(--red)}
+.eq .card{min-height:220px}
+.eq .card.res{background:var(--ink);color:#181818}
+.eq .card.res p{color:#333}
+/* таблицы */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 14px Inter,sans-serif;color:var(--muted)}
+td.n{text-align:right;white-space:nowrap}
+.tbl{background:var(--card);border-radius:var(--r);padding:8px 10px;overflow-x:auto}
+/* промпты */
+.pr{background:#101010;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pr .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;background:var(--card)}
+.pr .hd span{color:var(--muted);font-size:14px}
+.pr pre{margin:0;padding:18px 20px;max-height:56vh;overflow:auto;font:14px/1.6 "JetBrains Mono",monospace;color:#e8e8e8;white-space:pre-wrap;word-break:break-word}
+.pr.short pre{max-height:34vh}
+/* карты */
+.cards img{width:100%;border-radius:16px;display:block;aspect-ratio:16/9;object-fit:cover;background:#111}
+.cards figure{margin:0;display:grid;gap:8px}
+.cards figcaption{font-size:14px;color:var(--muted)}
+.pill{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;margin-left:6px;vertical-align:2px}
+/* оглавление */
+.menu{position:fixed;inset:64px 0 0 0;z-index:30;background:rgba(18,18,18,.97);display:none;overflow:auto;padding:28px max(5vw,16px)}
+.menu.on{display:block}
+.menu ol{max-width:1240px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;counter-reset:m}
+.menu li{counter-increment:m}
+.menu a{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;text-decoration:none;min-height:44px}
+.menu a::before{content:counter(m);font:500 13px Unbounded,sans-serif;color:var(--red);width:24px}
+.foot{color:var(--muted);font-size:14px}
+/* титульный слайд */
+.cover{position:relative;overflow:hidden;background:#181818}
+.cover-art{position:absolute;top:50%;right:0;width:min(80vw,170vh);height:auto;max-width:none;transform:translateY(-46%);pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 86%,transparent 100%)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181818 0%,#181818 38%,rgba(24,24,24,0) 52%);pointer-events:none}
+.cover-w{position:relative;z-index:1}
+.cover-text{display:grid;gap:22px;max-width:min(600px,46%)}
+.cover h1{font-size:clamp(30px,3.1vw,46px);line-height:1.1}
+.nobr{white-space:nowrap}
+.h1like{font-size:clamp(34px,4.6vw,60px);line-height:1.05}
+@media (max-width:900px){.cover{flex-direction:column;align-items:stretch;padding-top:64px}.cover-art{position:relative;height:auto;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:80% 50%;transform:none;top:auto;margin:0 auto 8px;-webkit-mask-image:none;mask-image:none}.cover::after{display:none}.cover-text{max-width:none}}
+@media (max-width:900px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.eq{grid-template-columns:minmax(0,1fr)}.eq .op{font-size:28px}.eq .card{min-height:0}.s{min-height:auto;padding-top:88px}html{scroll-snap-type:none}}
+@media (max-width:600px){body{font-size:16px}.bar{gap:8px}.bar img{height:16px}.mt{display:none}#mbtn{padding:0;width:44px;justify-content:center}.strip video{height:auto;width:100%}.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .ttl{display:none}table{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="logo.png" alt="DÉMIAND" width="151" height="20">
+  <div class="ttl" id="ttl">Болванка → видео</div>
+  <div class="cnt" id="cnt">1 / 29</div>
+  <button class="btn ghost icon" id="prev" aria-label="Предыдущий экран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="btn icon" id="next" aria-label="Следующий экран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="btn ghost" id="mbtn" aria-expanded="false" aria-controls="menu" aria-label="Содержание"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mt">Содержание</span></button>
+</header>
+<div class="prog" id="prog"></div>
+<nav class="menu" id="menu" aria-label="Содержание"><ol id="mlist"></ol></nav>
+
+<main id="deck">
+
+<!-- 0 · титул -->
+<section class="s cover" id="start" data-title="Генерация ИИ-видео: приёмы экономии">
+ <img class="cover-art" src="cover_art.jpg" alt="Белая 3D-болванка сцены превращается в готовый кадр видео с кухней и аэрогрилем; рядом секундомер и стопка монет-кредитов" width="1672" height="941">
+ <div class="w cover-w">
+  <div class="cover-text">
+   <span class="lab">Туториал DEMIAND · декабрь 2026</span>
+   <h1>Генерация <span class="nobr">ИИ-видео:</span> приёмы, которые помогают сэкономить время и&nbsp;кредиты</h1>
+   <p class="lead">Готовим ролик заранее — белой 3D-болванкой, картами и промптом по шаблону, — чтобы нейросеть попадала в задумку с первых попыток, а не с десятой.</p>
+   <div class="tags"><span class="tag">Белая 3D-болванка</span><span class="tag">Карты героев</span><span class="tag">Промпт по шаблону</span><span class="tag">Проверка в 480p</span><span class="tag">Точечные правки</span></div>
+   <div><button class="btn" data-go="1">Начать <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 -->
+<section class="s" id="method" data-title="Болванка → видео">
+ <div class="w g2">
+  <div style="display:grid;gap:24px">
+   <span class="lab">Метод</span>
+   <h2 class="h1like">Болванка&nbsp;→ видео</h2>
+   <p class="sub">Как управлять ИИ-роликом с помощью белой 3D-сцены</p>
+   <p class="lead">Сначала собираем простую белую 3D-болванку: она задаёт камеру, тайминг и место каждого героя. Потом нейросеть превращает её в готовый ролик — с нашими героями, локацией и аэрогрилем DEMIAND.</p>
+   <div class="tags"><span class="tag">Three.js или Blender</span><span class="tag">Nano Banana 2.1</span><span class="tag">Seedance 2.5 Flash</span><span class="tag">Любая нейросеть</span></div>
+   <p class="muted">Метод собран и проверен с Claude Fable 5.2. Работает и с другими нейросетями — об этом отдельный экран.</p>
+   <div><button class="btn" data-go="2">Дальше <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div style="display:grid;gap:10px">
+   <div class="vid"><video src="compare_plane.mp4" poster="poster_compare_plane.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div>
+   <div class="cap"><span>Болванка: белая 3D-сцена</span><span>Ролик Seedance 2.5 Flash</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="s" data-title="Почему ИИ-видео «живёт своей жизнью»">
+ <div class="w">
+  <span class="lab">Проблема</span>
+  <h2>Почему ролик по одному текстовому промпту «живёт своей жизнью»</h2>
+  <div class="g3">
+   <div class="card"><div class="k">1</div><h3>Камера едет как хочет</h3><p>Вы пишете «камера подлетает к аэрогрилю», а нейросеть сама решает, откуда, как быстро и в какой момент.</p></div>
+   <div class="card"><div class="k">2</div><h3>Всё стоит где попало</h3><p>Герои и предметы встают в случайные места, размеры плывут: аэрогриль то с чайник, то с холодильник.</p></div>
+   <div class="card"><div class="k">3</div><h3>Не повторить</h3><p>Каждый новый прогон — новый ролик. Поправить одну деталь и сохранить остальное почти невозможно.</p></div>
+  </div>
+  <div class="card red"><h3>Решение пришло из кино</h3><p>В кино и анимации перед съёмкой делают <b>превиз</b> — черновую 3D-сцену, где уже видно, как поедет камера и кто где стоит. Мы делаем то же самое и отдаём такой превиз нейросети как «чертёж» ролика.</p></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="s" data-title="Что такое болванка">
+ <div class="w">
+  <span class="lab">Основа метода</span>
+  <div class="g2" style="align-items:start">
+   <div style="display:grid;gap:18px">
+    <h2>Что такое болванка</h2>
+    <p class="lead">Это белая «неотрендеренная» 3D-сцена из простых фигур: кубы, цилиндры, шары. Как макет из пенопласта у архитектора.</p>
+   </div>
+   <div class="g2" style="align-items:start">
+    <div class="card"><h3>Задаёт</h3><ul class="list"><li>движение камеры</li><li>тайминг по секундам</li><li>где кто стоит и куда смотрит</li><li>реальный масштаб</li></ul></div>
+    <div class="card"><h3>Не задаёт</h3><ul class="list x"><li>цвета и фактуры</li><li>лица и одежду</li><li>свет и атмосферу</li><li>звук</li></ul></div>
+   </div>
+  </div>
+  <div class="g5 strip">
+   <video src="blockout_gallery.mp4" muted loop playsinline preload="metadata" aria-label="Болванка «Галерея»"></video>
+   <video src="blockout_plane.mp4" muted loop playsinline preload="metadata" aria-label="Болванка «Самолёт Санты»"></video>
+   <video src="blockout_mascot.mp4" muted loop playsinline preload="metadata" aria-label="Болванка «Маскот на кухне»"></video>
+   <video src="blockout_xmas.mp4" muted loop playsinline preload="metadata" aria-label="Болванка «Подарок под ёлкой»"></video>
+   <video src="blockout_sleigh.mp4" muted loop playsinline preload="metadata" aria-label="Болванка «Санта на санях»"></video>
+  </div>
+  <p class="muted">Пять наших болванок по 8 секунд: галерея, самолёт Санты, маскот на кухне, подарок под ёлкой, Санта на санях.</p>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="s" data-title="Формула ролика">
+ <div class="w">
+  <span class="lab">Формула</span>
+  <h2>Ролик = движение + внешность + смысл</h2>
+  <div class="eq">
+   <div class="card"><h3>Болванка</h3><p>Движение: камера, тайминг, позиции. Видеофайл 8 секунд.</p></div>
+   <div class="op">+</div>
+   <div class="card"><h3>Карты</h3><p>Внешность: персонажи, локации, транспорт, продукт. Картинки-листы с ракурсами.</p></div>
+   <div class="op">+</div>
+   <div class="card"><h3>Промпт</h3><p>Смысл: кто есть кто, что происходит по секундам, звук, запреты.</p></div>
+   <div class="op">=</div>
+   <div class="card res"><h3>Видео</h3><p>Seedance 2.5 Flash собирает всё в один ролик, повторяя камеру болванки почти кадр в кадр.</p></div>
+  </div>
+  <p class="muted">Разработчики сами об этом пишут: в материалах BytePlus о Seedance 2.5 сказано, что модель умеет переносить в ролик даже сложные материалы вроде белых 3D-моделей — <a href="https://byteplus.com/en/blog/dreamina-seedance2-5">блог BytePlus</a>.</p>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="s" data-title="Дорожная карта: 7 шагов">
+ <div class="w">
+  <span class="lab">Дорожная карта</span>
+  <h2>Семь шагов от идеи до ролика</h2>
+  <div class="g2" style="align-items:start">
+   <ol class="steps">
+    <li><div><b>Идея и раскадровка по секундам.</b> <span class="muted">~10 минут</span></div></li>
+    <li><div><b>3D-модель продукта</b> в реальном размере. <span class="muted">~5 минут</span></div></li>
+    <li><div><b>Болванка</b> кодом (Three.js) или в Blender. <span class="muted">15–40 минут</span></div></li>
+    <li><div><b>Карты</b> героев, локаций и предметов. <span class="muted">~10 минут</span></div></li>
+   </ol>
+   <ol class="steps" start="5" style="counter-reset:st 4">
+    <li><div><b>Промпт</b> для видеонейросети по шаблону. <span class="muted">~10 минут</span></div></li>
+    <li><div><b>Генерация</b> в Seedance 2.5 Flash. <span class="muted">2–5 минут на ролик</span></div></li>
+    <li><div><b>Проверка и точечные правки</b>, затем монтаж: логотип, концовка, музыка. <span class="muted">по ситуации</span></div></li>
+   </ol>
+  </div>
+  <div class="card red"><p>Главное правило: <b>сначала согласуйте болванку</b>, потом тратьте кредиты на видео. Поправить болванку — минута и бесплатно, переделать ролик — новая генерация.</p></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="s" data-title="Шаг 1. Идея и раскадровка">
+ <div class="w">
+  <span class="lab">Шаг 1</span>
+  <h2>Идея и раскадровка по секундам</h2>
+  <div class="g2" style="align-items:start">
+   <div class="card"><ul class="list">
+    <li>Опишите сцену в 1–2 предложениях: кто, где, что происходит с продуктом.</li>
+    <li>8 секунд вмещают 3–4 действия. Больше — каша.</li>
+    <li>Распишите камеру по секундам: откуда стартует, куда летит, где останавливается.</li>
+    <li>Продукт — герой кадра: в финале он крупно и ничем не закрыт.</li>
+    <li>Сразу решите формат: Reels 9:16, 8 секунд, 24 кадра в секунду.</li>
+   </ul></div>
+   <div class="tbl"><table>
+    <thead><tr><th>Секунды</th><th>Камера и действие · пример «Галерея»</th></tr></thead>
+    <tbody>
+     <tr><td class="n">0–2,2</td><td>Плавный подлёт от входа к первому пьедесталу с DK-5100</td></tr>
+     <tr><td class="n">2,2–2,9</td><td>Короткая пауза на аэрогриле</td></tr>
+     <tr><td class="n">2,9–4,8</td><td>FPV-пролёт с креном ко второму пьедесталу с DK-2700</td></tr>
+     <tr><td class="n">4,8–5,3</td><td>Пауза</td></tr>
+     <tr><td class="n">5,3–8</td><td>Разворот налево за угол и подлёт к DK-2400</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="s" data-title="Шаг 2. 3D-модель продукта">
+ <div class="w">
+  <span class="lab">Шаг 2</span>
+  <h2>3D-модель продукта в реальном размере</h2>
+  <div class="g3">
+   <div class="card"><h3>Есть у бренда</h3><p>Возьмите готовую модель .glb, .gltf или .usdz. У DEMIAND они лежат в папке «3D-модели»: DK-5100, DK-2700, DK-2400, DK-2500, DK-5200 и другие.</p></div>
+   <div class="card"><h3>Нет модели</h3><p>Сгенерируйте 3D по фото товара в сервисах «изображение → 3D» (например, Magnific 3D, Meshy, Tripo) или просто поставьте куб нужного размера.</p></div>
+   <div class="card"><h3>Размер — главное</h3><p>Подгоняйте модель по высоте до настоящей: аэрогриль 30–37 см, стол 90 см, человек 175 см. Иначе ИИ нарисует продукт великаном или игрушкой.</p></div>
+  </div>
+  <div class="card red"><p>Цвета модели не важны: на болванке всё перекрашивается в белый. Важны только форма и размер.</p></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="s" data-title="Шаг 3. Два способа собрать болванку">
+ <div class="w">
+  <span class="lab">Шаг 3</span>
+  <h2>Два способа собрать болванку</h2>
+  <div class="g2" style="align-items:stretch">
+   <div class="card"><h3>А. Кодом на Three.js</h3><p>Сцену пишет нейросеть, вы описываете её словами.</p><ul class="list"><li>не нужны навыки 3D</li><li>правки словами: «камера медленнее», «стол ниже»</li><li>легко повторить и переиспользовать</li></ul><ul class="list x"><li>нужно немного терпения, чтобы записать видео</li></ul></div>
+   <div class="card"><h3>Б. В Blender</h3><p>Классический бесплатный 3D-редактор, всё руками.</p><ul class="list"><li>видите сцену сразу, двигаете мышкой</li><li>точный контроль камеры по ключам</li><li>бесплатно, работает офлайн</li></ul><ul class="list x"><li>нужны базовые навыки Blender</li></ul></div>
+  </div>
+  <div class="card red"><p>Результат у обоих способов один: видеофайл MP4, 720×1280, 24 кадра в секунду, 8 секунд. Нейросети всё равно, где он собран.</p></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="s" data-title="Способ А. Three.js">
+ <div class="w">
+  <span class="lab">Способ А · код</span>
+  <h2>Three.js: болванку пишет нейросеть</h2>
+  <div class="g2" style="align-items:start">
+   <div style="display:grid;gap:16px">
+    <p class="lead"><a href="https://threejs.org">Three.js</a> — бесплатная библиотека для 3D прямо в браузере. Код для неё умеет писать любая сильная нейросеть, а результат открывается обычным двойным кликом.</p>
+    <div class="card"><p class="muted">Так делали мы: нейросеть написала сцену, отрендерила её покадрово и склеила в MP4 — всё за один разговор.</p></div>
+   </div>
+   <ol class="steps">
+    <li><div><b>Опишите сцену</b> и раскадровку по секундам (шаблон — через экран).</div></li>
+    <li><div><b>Получите один HTML-файл</b> со сценой и кнопками «Играть» и «Записать видео».</div></li>
+    <li><div><b>Откройте в браузере</b> и посмотрите движение.</div></li>
+    <li><div><b>Правьте словами:</b> «развороту нужно больше времени», «маскот ближе к камере».</div></li>
+    <li><div><b>Запишите видео</b> кнопкой в файле (WebM) и переведите в MP4 в CapCut или любом конвертере.</div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="s" data-title="Подойдёт любая нейросеть">
+ <div class="w">
+  <span class="lab">Универсально</span>
+  <h2>Метод не привязан к одной нейросети</h2>
+  <p class="lead">Three.js — обычный код. Его пишет любая сильная языковая модель, поэтому повторить метод можно в любой привычной вам нейросети.</p>
+  <div class="g3">
+   <div class="card red"><h3><a href="https://claude.ai">Claude</a></h3><p>Этот туториал, все пять болванок, карты и ролики сделаны с <b>Claude Fable 5.2</b>: он писал сцены, рендерил их и собирал промпты.</p></div>
+   <div class="card"><h3><a href="https://chatgpt.com">ChatGPT (GPT)</a></h3><p>Пишет Three.js-сцену одним файлом по тому же шаблону промпта.</p></div>
+   <div class="card"><h3><a href="https://chat.deepseek.com">DeepSeek</a></h3><p>Хорошо справляется с кодом; длинную сцену просите собирать по частям.</p></div>
+   <div class="card"><h3><a href="https://kimi.com">Kimi</a></h3><p>Подходит для длинных сцен с большим количеством объектов.</p></div>
+   <div class="card"><h3><a href="https://gemini.google.com">Gemini</a> и другие</h3><p>Любая платная модель, которая уверенно пишет JavaScript.</p></div>
+   <div class="card"><h3>Совет</h3><p>Платные версии держат длинный код лучше бесплатных. Если нейросеть не умеет запускать код — откройте файл в браузере сами.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="s" data-title="Промпт: собери болванку">
+ <div class="w">
+  <span class="lab">Шаблон промпта · Three.js</span>
+  <h2>Промпт для нейросети: «собери болванку»</h2>
+  <div class="pr"><div class="hd"><span>Вставьте свою сцену вместо квадратных скобок</span><button class="btn ghost cp" data-for="p-blockout">Скопировать</button></div>
+<pre id="p-blockout">Ты — 3D-художник превиза. Собери белую болванку (previs) сцены на Three.js одним HTML-файлом.
+
+Сцена: [опиши сцену в 1–2 предложениях]
+Формат: вертикально 9:16, 720×1280, 24 кадра в секунду, длительность 8 секунд.
+
+Правила:
+1. Всё белое и матовое, как незаконченный рендер: без текстур, цветов и надписей. Нейтральный белый свет, мягкие тени.
+2. Всё в реальном размере в метрах: стол 0,9 м, аэрогриль 0,33 м, человек 1,75 м.
+3. Персонажи без рук и ног: закруглённая палочка-тело, шар-голова, нос-треугольник (показывает, куда смотрит голова), круглые глаза без зрачков.
+4. Продукт — моя 3D-модель [файл .glb]: загрузи через GLTFLoader, перекрась в белый, подгони по высоте до реального размера.
+5. Камера по ключевым точкам с плавными переходами:
+   0–2 с: [откуда стартует и куда летит]
+   2–5 с: [что происходит]
+   5–8 с: [финальный кадр с продуктом]
+6. В кадре никогда нет «пустоты» дольше полсекунды, продукт ничем не закрыт.
+7. Без декоративных меток и мелких деталей: только формы.
+8. Сделай функцию renderAt(t), кнопку «Играть» и кнопку «Записать видео» (canvas.captureStream + MediaRecorder, 8 секунд).</pre></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="s" data-title="Способ Б. Blender">
+ <div class="w">
+  <span class="lab">Способ Б · Blender</span>
+  <h2>Болванка в Blender за 7 шагов</h2>
+  <div class="g2" style="align-items:start">
+   <ol class="steps">
+    <li><div><b>Установите Blender</b> — бесплатно на <a href="https://www.blender.org">blender.org</a>.</div></li>
+    <li><div><b>Импорт продукта:</b> File → Import → glTF 2.0 (.glb). В панели <kbd>N</kbd> задайте реальные размеры.</div></li>
+    <li><div><b>Соберите сцену</b> из примитивов через <kbd>Shift</kbd>+<kbd>A</kbd>: пол и мебель — кубы, персонаж — цилиндр + шар + конус-нос + две сферы-глаза.</div></li>
+    <li><div><b>Белый вид:</b> Render Engine — Workbench, Lighting — Studio, Color — Single (белый), включите Shadow и Cavity.</div></li>
+   </ol>
+   <ol class="steps" style="counter-reset:st 4">
+    <li><div><b>Камера:</b> Shift+A → Camera. На кадре 1 поставьте ключ клавишей <kbd>I</kbd>, переместите, на нужном кадре — снова <kbd>I</kbd>. Для плавного полёта — Follow Path по кривой.</div></li>
+    <li><div><b>Вывод:</b> 720×1280, 24 fps, кадры 1–192, File Format — FFmpeg Video, контейнер MPEG-4, кодек H.264.</div></li>
+    <li><div><b>Рендер:</b> Render → Render Animation (<kbd>Ctrl</kbd>+<kbd>F12</kbd>). Готовый MP4 — это и есть болванка.</div></li>
+   </ol>
+  </div>
+  <div class="card red"><p>Есть и гибрид: через Blender MCP нейросеть (Claude и другие) сама управляет Blender — расставляет объекты и камеру по вашему описанию.</p></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="s" data-title="Правила хорошей болванки">
+ <div class="w">
+  <span class="lab">Чек-лист</span>
+  <h2>Правила хорошей болванки</h2>
+  <div class="g2" style="align-items:start">
+   <div class="card"><ul class="list">
+    <li><span><b>Только белый и серый.</b> Цвет на болванке нейросеть может скопировать.</span></li>
+    <li><span><b>Реальный размер всего.</b> Масштаб из болванки переходит в ролик.</span></li>
+    <li><span><b>Персонаж — палочка, шар, нос, глаза.</b> Нос показывает, куда смотрит голова.</span></li>
+    <li><span><b>Никаких рук и ног.</b> Seedance буквально считывает движение конечностей. Руки и ноги он возьмёт из карты.</span></li>
+   </ul></div>
+   <div class="card"><ul class="list">
+    <li><span><b>Никаких декоративных меток.</b> Точка на фартуке превратится в горошек.</span></li>
+    <li><span><b>Нет пустых кадров.</b> На развороте следующий объект сразу в кадре.</span></li>
+    <li><span><b>Продукт всегда виден.</b> Спинки кресел, стены и герои его не закрывают.</span></li>
+    <li><span><b>Позы физически точные.</b> Сидит — значит сидит; держит — значит предмет у тела.</span></li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="s" data-title="Грабли, которые мы собрали">
+ <div class="w">
+  <span class="lab">Опыт</span>
+  <h2>Грабли, которые мы собрали</h2>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Что было</th><th>Чем это плохо</th><th>Как исправили</th></tr></thead>
+   <tbody>
+    <tr><td>Руки-шарики у манекенов (ролик КП42)</td><td>Нейросеть нарисовала героям «культи» вместо кистей</td><td>Убрали руки совсем: руки берутся из карт</td></tr>
+    <tr><td>Точки-метки на фартуке</td><td>Фартук получился в горошек</td><td>Никаких меток на болванке</td></tr>
+    <tr><td>Санта «стоит» в кабине самолёта</td><td>В ролике он торчал бы из самолёта по пояс</td><td>Посадили: над бортом только плечи и голова</td></tr>
+    <tr><td>Спинка кресла закрывает аэрогриль</td><td>Продукт почти не виден</td><td>Переставили предметы, чтобы продукт был виден</td></tr>
+    <tr><td>Камера стартует внутри ёлки</td><td>Первые кадры — непонятная каша</td><td>Новая траектория камеры</td></tr>
+    <tr><td>Луна и звёзды тонут в тумане</td><td>Нейросеть не поймёт, что они есть</td><td>Отключили для них туман</td></tr>
+    <tr><td>Муж стоит у холодильника, потом «входит» из коридора</td><td>Логическая ошибка в сюжете</td><td>Убрали его с фона точечной правкой видео</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="s" data-title="Шаг 4. Карты">
+ <div class="w">
+  <span class="lab">Шаг 4</span>
+  <h2>Карты: как будут выглядеть герои, места и предметы</h2>
+  <div class="g4">
+   <div class="card"><h3>Персонаж</h3><p>Разворот спереди, 3/4, сбоку, сзади и крупно лицо. Нейтральный серый фон.</p></div>
+   <div class="card"><h3>Локация</h3><p>Общий план и 3 ракурса. Обязательно пустое место под продукт.</p></div>
+   <div class="card"><h3>Предмет и транспорт</h3><p>Самолёт, сани, мебель: несколько ракурсов без людей.</p></div>
+   <div class="card"><h3>Продукт</h3><p>Карта бренда — готовая, с точным дизайном и логотипом.</p></div>
+  </div>
+  <div class="g2" style="align-items:start">
+   <div class="card"><h3>Где рисовали мы</h3><p><a href="https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1">Nano Banana 2.1</a> от Google через <a href="https://www.magnific.com">Magnific</a>: качество 2K, формат 16:9, около 65 кредитов за карту.</p></div>
+   <div class="card"><h3>Где ещё можно</h3><p>Любой сильный генератор картинок: приложение Gemini, генератор картинок в ChatGPT, Midjourney, Flux. Важен не сервис, а лист с несколькими ракурсами одного и того же.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="s" data-title="Наши карты">
+ <div class="w">
+  <span class="lab">Шаг 4 · примеры</span>
+  <h2>Наши карты</h2>
+  <div class="g4 cards">
+   <figure><img src="card_santa.jpg" alt="Карта персонажа Санта-пилот" loading="lazy"><figcaption>Санта <span class="pill">персонаж</span></figcaption></figure>
+   <figure><img src="card_mascot.jpg" alt="Карта маскота DEMIAND" loading="lazy"><figcaption>Маскот DEMIAND <span class="pill">персонаж</span></figcaption></figure>
+   <figure><img src="card_plane.jpg" alt="Карта самолёта" loading="lazy"><figcaption>Самолёт <span class="pill">транспорт</span></figcaption></figure>
+   <figure><img src="card_sleigh.jpg" alt="Карта саней с оленями" loading="lazy"><figcaption>Сани с оленями <span class="pill">транспорт</span></figcaption></figure>
+   <figure><img src="card_gallery.jpg" alt="Карта локации галерея" loading="lazy"><figcaption>Галерея <span class="pill">локация</span></figcaption></figure>
+   <figure><img src="card_valley.jpg" alt="Карта локации ночная долина" loading="lazy"><figcaption>Ночная долина <span class="pill">локация</span></figcaption></figure>
+   <figure><img src="card_xmas.jpg" alt="Карта локации новогодняя гостиная" loading="lazy"><figcaption>Новогодняя гостиная <span class="pill">локация</span></figcaption></figure>
+   <figure><img src="card_dk5100.jpg" alt="Карта аэрогриля DK-5100" loading="lazy"><figcaption>DK-5100 HARRINGTON <span class="pill">продукт</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="s" data-title="Промпты для карт">
+ <div class="w">
+  <span class="lab">Шаблоны промптов · карты</span>
+  <h2>Промпты для карт</h2>
+  <p class="muted">Пишем на английском: модели картинок понимают его точнее. Меняйте только описание героя, места или предмета.</p>
+  <div class="g3">
+   <div class="pr short"><div class="hd"><span>Персонаж</span><button class="btn ghost cp" data-for="p-char">Скопировать</button></div>
+<pre id="p-char">Character reference sheet, polished 3D animated feature-film style (Pixar quality): [who: age, face, hair, outfit, shoes, accessories]. Full-body turnaround on a plain light-grey studio background: front view, three-quarter view, side profile, back view, plus two head close-ups (joyful and focused expression). Neutral standing pose, arms slightly away from the body, normal hands with five fingers. Consistent proportions in every view, soft even studio light. No text, no labels, no logos.</pre></div>
+   <div class="pr short"><div class="hd"><span>Локация</span><button class="btn ghost cp" data-for="p-loc">Скопировать</button></div>
+<pre id="p-loc">Location reference sheet, [style]: [place, time of day, materials, light, mood]. [Where the product will stand] is empty and clear. Sheet layout: one large wide establishing view, plus three smaller views: [low view along the main path], [close view of the empty spot for the product], [view from the opposite side]. No people, no products, no text, no logos.</pre></div>
+   <div class="pr short"><div class="hd"><span>Предмет и транспорт</span><button class="btn ghost cp" data-for="p-veh">Скопировать</button></div>
+<pre id="p-veh">Vehicle reference sheet, [style]: [what it is, shape, colors, materials, details]. Sheet on a plain light-grey studio background: side view, front view, top view, three-quarter view, and a close-up of [the seat or place where the product will sit]. No people, no text, no numbers, no logos.</pre></div>
+  </div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="s" data-title="Шаг 5. Seedance 2.5 Flash">
+ <div class="w">
+  <span class="lab">Шаг 5</span>
+  <h2>Видео собираем в Seedance 2.5 Flash</h2>
+  <div class="g2" style="align-items:start">
+   <div style="display:grid;gap:16px">
+    <p class="lead"><a href="https://seed.bytedance.com/seedance2_5">Seedance 2.5</a> — видеомодель ByteDance Seed. Она делает ролики со звуком по тексту, картинкам и видеообразцам — версия Flash до 30 секунд, быстро и недорого.</p>
+    <p class="muted">Официально: <a href="https://seed.bytedance.com/seedance2_5">seed.bytedance.com/seedance2_5</a> · <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5">анонс Seedance 2.5</a>. Мы запускали её через <a href="https://www.magnific.com">Magnific</a>; модель также доступна через <a href="https://byteplus.com/en/blog/dreamina-seedance2-5">BytePlus</a>.</p>
+   </div>
+   <div class="tbl"><table>
+    <thead><tr><th>Настройка</th><th>Что ставили</th></tr></thead>
+    <tbody>
+     <tr><td>Модель</td><td>Seedance 2.5 Flash</td></tr>
+     <tr><td>Формат</td><td>9:16, 8 секунд</td></tr>
+     <tr><td>Качество</td><td>480p для проверки, 720p для финала</td></tr>
+     <tr><td>Видеообразец</td><td>болванка, 1 файл</td></tr>
+     <tr><td>Картинки</td><td>2–4 карты</td></tr>
+     <tr><td>Звук</td><td>звуки включены, музыка выключена</td></tr>
+     <tr><td>Цена в Magnific</td><td>1 280 кредитов за 8 с в 480p</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="s" data-title="Как устроен промпт для Seedance">
+ <div class="w">
+  <span class="lab">Шаг 5 · промпт</span>
+  <h2>Промпт для Seedance: семь блоков</h2>
+  <div class="g4">
+   <div class="card"><h3>INTENT</h3><p>Что за ролик: стиль, формат, длительность, «одна сцена без склеек».</p></div>
+   <div class="card"><h3>REFERENCES</h3><p>Роль каждого файла: @Video1 — болванка, @Image1… — карты. И что из них НЕ брать.</p></div>
+   <div class="card"><h3>WHO IS WHO</h3><p>Какая фигура на болванке кем станет: «палочка в санях = Санта».</p></div>
+   <div class="card"><h3>ANATOMY</h3><p>Пять пальцев, нормальные руки, у оленей четыре ноги.</p></div>
+   <div class="card"><h3>TIMELINE</h3><p>Что происходит по секундам — так же, как в болванке.</p></div>
+   <div class="card"><h3>AUDIO</h3><p>Звуки сцены, нужна ли речь, без музыки.</p></div>
+   <div class="card"><h3>CONSTRAINTS</h3><p>Запреты: без текста, без лишних людей, логотип пишется так-то.</p></div>
+   <div class="card red"><h3>Главная фраза</h3><p>«@Video1 — только для камеры, тайминга и позиций. Ничего визуального из него не копировать».</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="s" data-title="Пример промпта для Seedance">
+ <div class="w">
+  <span class="lab">Шаг 5 · пример</span>
+  <h2>Пример: «Санта на санях» целиком</h2>
+  <div class="pr"><div class="hd"><span>@Video1 — болванка, @Image1 — Санта, @Image2 — сани, @Image3 — долина, @Image4 — DK-5200</span><button class="btn ghost cp" data-for="p-seed">Скопировать</button></div>
+<pre id="p-seed">INTENT
+A brand-new, fully finished 8-second 3D animated scene in polished Pixar-quality style, vertical 9:16. On a magical Christmas night Santa Claus rides his red sleigh pulled by two reindeer along a snowy track through a fairy-tale valley; on the seat next to him sits his gift — a white DEMIAND air fryer with a red bow. One continuous shot, no cuts.
+
+REFERENCES
+@Video1: an unfinished white clay previs — a rough colorless layout: cone trees, a white disc moon, dot stars, a simplified sleigh, a simplified dummy figure without arms (capsule body, ball head, triangle nose) and two simplified reindeer without legs (lying capsule bodies with ball heads and small horns), plus a white untextured air fryer with a bow. Use it ONLY for the camera path and timing, the route of the sleigh along the track, where Santa sits, where the air fryer sits, where the reindeer run and when Santa turns his head. Do NOT copy anything visual from @Video1: not the white clay look, not the cone trees, not the dummy bodies. The figures have no arms and legs ONLY because the previs is simplified: the real Santa has two normal arms and hands, and the real reindeer have four legs and gallop on the snow.
+@Image1: Santa Claus — face, white beard, red suit with white fur, black belt with gold buckle, black gloves, red hat with brown goggles, white scarf. Identity and outfit only, ignore the grey background.
+@Image2: the sleigh and reindeer — red lacquered wooden sleigh with gold ornamental trim and curled golden runners, high backrest, dark-green velvet seat, small brass lantern; two friendly brown reindeer with white chests and small antlers in red harness with golden bells and red reins. Design only, ignore the grey background.
+@Image3: the world — snowy fairy-tale valley at night, a winding snowy track, tall snow-covered fir trees, a huge glowing full moon, a sky full of stars, a soft green aurora, warm lanterns, sparkling snow.
+@Image4: the air fryer — DEMIAND TARVIN DK-5200 in white: rounded white cube, black glossy top with a touch display, small "DÉMIAND" logo on the front, a pull-out drawer with a dark window and a white vertical handle. Product design only; ignore the fries and food on this card.
+
+Who is who in @Video1: the dummy on the seat = Santa from @Image1, holding the red reins in both gloved hands; the two lying capsules with horns in front = the two reindeer from @Image2 galloping on the snowy track with their hooves on the snow (they run on the ground, they do not fly); the box with a bow on the seat next to Santa, nearer to the camera = the air fryer from @Image4, real size (about 30 cm tall), with a big glossy red satin bow on top, drawer closed, its window dark and empty — no food inside.
+
+ANATOMY
+Santa has normal, fully formed hands in black gloves with five fingers. Each reindeer has four legs. No extra or missing limbs.
+
+CAMERA AND ACTION TIMELINE (follow @Video1)
+[0–2.4s] high wide shot of the moonlit valley: the huge full moon and stars above, fir trees, the sleigh small in the distance coming along the winding track.
+[2.4–5.2s] the camera swings down and travels alongside the sleigh: the reindeer gallop, snow sprays from the runners, bells jingle.
+[5.2–8s] close three-quarter view of Santa on the seat with the white DÉMIAND air fryer and its red bow beside him; at about 6 seconds Santa turns his head to the camera, smiles warmly and winks.
+
+AUDIO
+Jingling sleigh bells, soft crunch of hooves and runners on snow, gentle winter wind, a short warm Santa chuckle. No music, no speech.
+
+CONSTRAINTS
+Only Santa and two reindeer; the air fryer keeps its exact white design and the logo reads exactly "DÉMIAND". No text, no subtitles, no watermark.</pre></div>
+ </div>
+</section>
+
+<!-- 21–25 сравнения -->
+<section class="s" data-title="Было → стало: Галерея">
+ <div class="w g2">
+  <div style="display:grid;gap:18px">
+   <span class="lab">Сравнение 1 из 5</span>
+   <h2>Галерея: три аэрогриля и FPV-пролёт</h2>
+   <div class="card"><h3>Болванка задала</h3><p>L-образный зал, три пьедестала, подлёт, FPV-пролёт с креном и разворот налево.</p></div>
+   <div class="card"><h3>Seedance добавил</h3><p>Бетонный зал с трековыми светильниками и дизайн трёх моделей из карт.</p></div>
+   <div class="card red"><h3>Нюанс</h3><p>В окнах аэрогрилей появилась еда, хотя её не просили: скорее всего, с карт продукта, где она есть. Если нужно пустое окно — давайте карту с пустым окном.</p></div>
+  </div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_gallery.mp4" poster="poster_compare_gallery.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+ </div>
+</section>
+
+<section class="s" data-title="Было → стало: Самолёт Санты">
+ <div class="w g2">
+  <div style="display:grid;gap:18px">
+   <span class="lab">Сравнение 2 из 5</span>
+   <h2>Самолёт Санты: аэрогриль летит на переднем кресле</h2>
+   <div class="card"><h3>Болванка задала</h3><p>Двухместный самолёт над облаками, облёт камерой сверху, Санта сзади поворачивает голову к аэрогрилю.</p></div>
+   <div class="card"><h3>Seedance добавил</h3><p>Закат над облаками, заснеженную деревню внизу, лётные очки и улыбку Санты.</p></div>
+   <div class="card red"><h3>Нюанс</h3><p>У фигуры на болванке не было рук, а в ролике у Санты нормальные руки — их взяли из карты.</p></div>
+  </div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_plane.mp4" poster="poster_compare_plane.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+ </div>
+</section>
+
+<section class="s" data-title="Было → стало: Маскот на кухне">
+ <div class="w g2">
+  <div style="display:grid;gap:18px">
+   <span class="lab">Сравнение 3 из 5</span>
+   <h2>Маскот на кухне: ножки появились из карты</h2>
+   <div class="card"><h3>Болванка задала</h3><p>Белый корпус с глазами и носом идёт по столешнице подскоками, разворачивается к камере и останавливается.</p></div>
+   <div class="card"><h3>Seedance добавил</h3><p>Кухню у окна, шаги ножками, разведённые ручки и приветственный взмах в конце.</p></div>
+   <div class="card red"><h3>Нюанс</h3><p>Правило «без рук и ног на болванке» сработало: движение конечностей нейросеть придумала сама и правильно.</p></div>
+  </div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_mascot.mp4" poster="poster_compare_mascot.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+ </div>
+</section>
+
+<section class="s" data-title="Было → стало: Подарок под ёлкой">
+ <div class="w g2">
+  <div style="display:grid;gap:18px">
+   <span class="lab">Сравнение 4 из 5</span>
+   <h2>Подарок под ёлкой: кран от звезды к аэрогрилю</h2>
+   <div class="card"><h3>Болванка задала</h3><p>Ёлка из конусов, подарки-коробки, плавный спуск камеры и подлёт к DK-5100 с бантом.</p></div>
+   <div class="card"><h3>Seedance добавил</h3><p>Гирлянды, камин с чулком, снег за окном, гору подарков и красный атласный бант.</p></div>
+   <div class="card red"><h3>Нюанс</h3><p>В 480p логотип вышел с ошибкой: «DÉNAND» вместо «DÉMIAND». Для финального ролика берите 720p.</p></div>
+  </div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_xmas.mp4" poster="poster_compare_xmas.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+ </div>
+</section>
+
+<section class="s" data-title="Было → стало: Санта на санях">
+ <div class="w g2">
+  <div style="display:grid;gap:18px">
+   <span class="lab">Сравнение 5 из 5</span>
+   <h2>Санта на санях: олени скачут, хотя на болванке без ног</h2>
+   <div class="card"><h3>Болванка задала</h3><p>Ночная долина с луной, извилистую колею, проезд камеры рядом с упряжкой и финал на Санте с подарком.</p></div>
+   <div class="card"><h3>Seedance добавил</h3><p>Северное сияние, фонари вдоль дороги, бег оленей и смех Санты в камеру.</p></div>
+   <div class="card red"><h3>Нюанс</h3><p>В окне аэрогриля снова появилась еда, хотя в промпте прямо написано «окно тёмное и пустое». Слова тут слабее картинки.</p></div>
+  </div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_sleigh.mp4" poster="poster_compare_sleigh.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+ </div>
+</section>
+
+<!-- 26 -->
+<section class="s" data-title="Шаг 6. Проверка и точечные правки">
+ <div class="w">
+  <span class="lab">Шаг 6</span>
+  <h2>Проверка и точечные правки</h2>
+  <div class="g2" style="align-items:start">
+   <div class="card"><h3>Что проверять в каждом ролике</h3><ul class="list">
+    <li>руки и пальцы у героев</li>
+    <li>логотип: читается и написан верно</li>
+    <li>еда в окне продукта: совпадает с сюжетом или окно пустое</li>
+    <li>фон: ничего не «вырастает» из стены, нет лишних людей</li>
+    <li>логика: герой не появляется в двух местах сразу</li>
+   </ul></div>
+   <div class="card"><h3>Как чинить, не переделывая всё</h3><ul class="list">
+    <li><span><b>Один план не удался</b> — перегенерировать только его, начиная с его первого кадра, и вклеить обратно.</span></li>
+    <li><span><b>Лишний объект на фоне</b> — точечная правка видео (мы использовали Kling 4.0): «убрать мужчину у холодильника».</span></li>
+    <li><span><b>Нужен голос из другой версии</b> — наложить звук в монтаже.</span></li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 27 -->
+<section class="s" data-title="Сколько стоит и сколько времени">
+ <div class="w">
+  <span class="lab">Бюджет</span>
+  <h2>Сколько стоит и сколько времени</h2>
+  <div class="tbl"><table>
+   <thead><tr><th>Что</th><th>Где</th><th class="n">Время</th><th class="n">Цена</th></tr></thead>
+   <tbody>
+    <tr><td>Болванка 8 с</td><td>Three.js или Blender</td><td class="n">15–40 мин</td><td class="n">бесплатно</td></tr>
+    <tr><td>Одна карта 2K</td><td>Nano Banana 2.1 в Magnific</td><td class="n">~1 мин</td><td class="n">65 кредитов</td></tr>
+    <tr><td>Ролик 8 с, 480p</td><td>Seedance 2.5 Flash в Magnific</td><td class="n">2–5 мин</td><td class="n">1 280 кредитов</td></tr>
+    <tr><td>Ролик 15 с, 720p</td><td>Seedance 2.5 Flash в Magnific</td><td class="n">3–5 мин</td><td class="n">5 100 кредитов</td></tr>
+    <tr><td>Точечная правка 3 с</td><td>Kling 4.0 в Magnific</td><td class="n">несколько минут</td><td class="n">660 кредитов</td></tr>
+   </tbody>
+  </table></div>
+  <p class="muted">Цены — те, что мы заплатили в Magnific в декабре 2026 года. В других сервисах и тарифах они другие.</p>
+ </div>
+</section>
+
+<!-- 28 -->
+<section class="s" data-title="Итог">
+ <div class="w g2" style="align-items:start">
+  <div style="display:grid;gap:20px">
+   <span class="lab">Итог</span>
+   <h2>Главное за одну минуту</h2>
+   <ol class="steps">
+    <li><div>Пишем раскадровку по секундам.</div></li>
+    <li><div>Собираем белую болванку в реальном размере, персонажи без рук и ног.</div></li>
+    <li><div>Рисуем карты: герои, места, предметы, продукт.</div></li>
+    <li><div>Отдаём болванку, карты и промпт в Seedance 2.5 Flash.</div></li>
+    <li><div>Проверяем, точечно правим, монтируем.</div></li>
+   </ol>
+  </div>
+  <div style="display:grid;gap:16px">
+   <div class="card red"><h3>Метод универсален</h3><p>Болванку пишет любая сильная нейросеть — Claude, ChatGPT, DeepSeek, Kimi, Gemini и другие — или вы собираете её в Blender. Этот туториал и все примеры сделаны с Claude Fable 5.2.</p></div>
+   <div class="card"><h3>Ссылки</h3><p><a href="https://seed.bytedance.com/seedance2_5">Seedance 2.5</a> · <a href="https://www.magnific.com">Magnific</a> · <a href="https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1">Nano Banana 2.1</a> · <a href="https://threejs.org">Three.js</a> · <a href="https://www.blender.org">Blender</a> · <a href="https://demiand.ru">demiand.ru</a></p></div>
+   <div class="card"><h3>Вопросы?</h3><p class="muted">Готовые примеры, болванки и карты — в папке «DEMIAND_Туториал_болванки».</p></div>
+   <p class="foot">© DÉMIAND · внутренний туториал команды, декабрь 2026</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<script>
+{
+const slides=[...document.querySelectorAll('section.s')];
+const N=slides.length, cnt=document.getElementById('cnt'), ttl=document.getElementById('ttl'), prog=document.getElementById('prog');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+const setCur=i=>{cur=i;cnt.textContent=(i+1)+' / '+N;ttl.textContent=slides[i].dataset.title||'';prog.style.width=((i+1)/N*100)+'%'};
+const so=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)setCur(slides.indexOf(e.target))}},{threshold:.5});
+slides.forEach(s=>so.observe(s));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('pre,input,textarea'))return;
+  if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.shiftKey)){e.preventDefault();go(cur+1)}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(N-1)}
+  else if(e.key==='Escape'){menu.classList.remove('on');mbtn.setAttribute('aria-expanded','false')}
+});
+// оглавление
+const menu=document.getElementById('menu'), mbtn=document.getElementById('mbtn'), ml=document.getElementById('mlist');
+slides.forEach((s,i)=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#';a.textContent=s.dataset.title;a.addEventListener('click',ev=>{ev.preventDefault();menu.classList.remove('on');mbtn.setAttribute('aria-expanded','false');go(i)});li.appendChild(a);ml.appendChild(li)});
+mbtn.addEventListener('click',()=>{const on=menu.classList.toggle('on');mbtn.setAttribute('aria-expanded',on?'true':'false')});
+// видео: играют, когда видны
+const vo=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}},{threshold:.35});
+document.querySelectorAll('video').forEach(v=>vo.observe(v));
+document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video');v.muted=!v.muted;b.textContent=v.muted?'♪':'✕';b.setAttribute('aria-label',v.muted?'Включить звук':'Выключить звук');if(!v.muted){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}));
+// копирование промптов
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  const el=document.getElementById(b.dataset.for), txt=el.textContent, old=b.textContent;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Скопировано'}
+  catch(err){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено — нажмите Ctrl+C'}
+  setTimeout(()=>b.textContent=old,2200);
+}));
+setCur(0);
+}
+</script>
+</body>
+</html>
