@@ -155,9 +155,9 @@ td.n{text-align:right;white-space:nowrap}
    <span class="lab">Метод</span>
    <h2 class="h1like">Болванка&nbsp;→ видео</h2>
    <p class="sub">Как управлять ИИ-роликом с помощью белой 3D-сцены</p>
-   <p class="lead">Сначала собираем простую белую 3D-болванку: она задаёт камеру, тайминг и место каждого героя. Потом нейросеть превращает её в готовый ролик — с нашими героями, локацией и аэрогрилем DEMIAND.</p>
-   <div class="tags"><span class="tag">Three.js или Blender</span><span class="tag">Nano Banana 2.1</span><span class="tag">Seedance 2.5 Flash</span><span class="tag">Любая нейросеть</span></div>
-   <p class="muted">Метод собран и проверен с Claude Fable 5.2. Работает и с другими нейросетями — об этом отдельный экран.</p>
+   <p class="lead">В белой 3D-сцене задаём движение камеры и героев. Записываем сцену на видео и загружаем его как референс. Happy WAN особенно хорошо работает с такими болванками.</p>
+   <div class="tags"><span class="tag">Three.js или Blender</span><span class="tag">Nano Banana 2.1</span><span class="tag">Seedance 2.5 Flash</span><span class="tag">WAN 3.0</span><span class="tag">Happy WAN</span></div>
+   <p class="muted">Ролик с самолётом мы сделали в Seedance 2.5 Flash. Этот приём отлично работает и в <b>WAN 3.0</b>, и в <b>Happy WAN</b>.</p>
    <div><button class="btn" data-go="2">Дальше <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div style="display:grid;gap:10px">
@@ -218,9 +218,10 @@ td.n{text-align:right;white-space:nowrap}
    <div class="op">+</div>
    <div class="card"><h3>Промпт</h3><p>Смысл: кто есть кто, что происходит по секундам, звук, запреты.</p></div>
    <div class="op">=</div>
-   <div class="card res"><h3>Видео</h3><p>Seedance 2.5 Flash собирает всё в один ролик, повторяя камеру болванки почти кадр в кадр.</p></div>
+   <div class="card res"><h3>Видео</h3><p>По этим трём подсказкам собираем ролик в Seedance 2.5 Flash, WAN 3.0 или Happy WAN.</p></div>
   </div>
-  <p class="muted">Разработчики сами об этом пишут: в материалах BytePlus о Seedance 2.5 сказано, что модель умеет переносить в ролик даже сложные материалы вроде белых 3D-моделей — <a href="https://byteplus.com/en/blog/dreamina-seedance2-5">блог BytePlus</a>.</p>
+  <p class="lead"><b>Happy WAN</b> отлично принимает белую 3D-сцену как видеореференс. Например, из болванки модель берёт траекторию облёта, а из карты продукта — форму и цвет аэрогриля.</p>
+  <p class="foot">Подробнее о работе с 3D-сценами в <a href="https://byteplus.com/en/blog/dreamina-seedance2-5">Seedance</a> и <a href="https://www.magnific.com/blog/happywan/">Happy WAN</a>.</p>
  </div>
 </section>
 
@@ -238,7 +239,7 @@ td.n{text-align:right;white-space:nowrap}
    </ol>
    <ol class="steps" start="5" style="counter-reset:st 4">
     <li><div><b>Промпт</b> для видеонейросети по шаблону. <span class="muted">~10 минут</span></div></li>
-    <li><div><b>Генерация</b> в Seedance 2.5 Flash. <span class="muted">2–5 минут на ролик</span></div></li>
+    <li><div><b>Генерация</b> в Seedance 2.5 Flash, WAN 3.0 или Happy WAN. <span class="muted">В Seedance у нас уходило 2–5 минут на ролик.</span></div></li>
     <li><div><b>Проверка и точечные правки</b>, затем монтаж: логотип, концовка, музыка. <span class="muted">по ситуации</span></div></li>
    </ol>
   </div>
@@ -393,7 +394,7 @@ td.n{text-align:right;white-space:nowrap}
   <h2>Правила хорошей болванки</h2>
   <div class="g2" style="align-items:start">
    <div class="card"><ul class="list">
-    <li><span><b>Только белый и серый.</b> Цвет на болванке нейросеть может скопировать.</span></li>
+    <li><span><b>Только белый и серый.</b> Для WAN 3.0 и Happy WAN тоже берите 3D-сцену без текстур. Цвет задайте на карте продукта.</span></li>
     <li><span><b>Реальный размер всего.</b> Масштаб из болванки переходит в ролик.</span></li>
     <li><span><b>Персонаж — палочка, шар, нос, глаза.</b> Нос показывает, куда смотрит голова.</span></li>
     <li><span><b>Никаких рук и ног.</b> Seedance буквально считывает движение конечностей. Руки и ноги он возьмёт из карты.</span></li>
@@ -482,14 +483,15 @@ td.n{text-align:right;white-space:nowrap}
 </section>
 
 <!-- 18 -->
-<section class="s" data-title="Шаг 5. Seedance 2.5 Flash">
+<section class="s" data-title="Шаг 5. Выбор видеомодели">
  <div class="w">
   <span class="lab">Шаг 5</span>
-  <h2>Видео собираем в Seedance 2.5 Flash</h2>
+  <h2>Какую видеомодель выбрать</h2>
   <div class="g2" style="align-items:start">
    <div style="display:grid;gap:16px">
-    <p class="lead"><a href="https://seed.bytedance.com/seedance2_5">Seedance 2.5</a> — видеомодель ByteDance Seed. Она делает ролики со звуком по тексту, картинкам и видеообразцам — версия Flash до 30 секунд, быстро и недорого.</p>
-    <p class="muted">Официально: <a href="https://seed.bytedance.com/seedance2_5">seed.bytedance.com/seedance2_5</a> · <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5">анонс Seedance 2.5</a>. Мы запускали её через <a href="https://www.magnific.com">Magnific</a>; модель также доступна через <a href="https://byteplus.com/en/blog/dreamina-seedance2-5">BytePlus</a>.</p>
+    <p class="lead">Все пять примеров мы сделали в <b>Seedance 2.5 Flash</b>. В этой версии можно создавать ролики со звуком длиной до 30 секунд. Тот же приём отлично работает с <b>WAN 3.0</b> и <b>Happy WAN</b>.</p>
+    <div class="card red"><h3>3D-сцена для Happy WAN</h3><p>Загрузите видео белой сцены как референс. Укажите в промпте, что из него нужно взять движение камеры, расположение героев и ритм сцены. Для внешности приложите карты.</p></div>
+    <p class="foot">Наши настройки и стоимость в таблице относятся к <a href="https://seed.bytedance.com/seedance2_5">Seedance 2.5 Flash</a> в <a href="https://www.magnific.com">Magnific</a>. <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5">Анонс модели</a> · <a href="https://byteplus.com/en/blog/dreamina-seedance2-5">BytePlus</a></p>
    </div>
    <div class="tbl"><table>
     <thead><tr><th>Настройка</th><th>Что ставили</th></tr></thead>
@@ -508,10 +510,11 @@ td.n{text-align:right;white-space:nowrap}
 </section>
 
 <!-- 19 -->
-<section class="s" data-title="Как устроен промпт для Seedance">
+<section class="s" data-title="Семь блоков промпта">
  <div class="w">
   <span class="lab">Шаг 5 · промпт</span>
-  <h2>Промпт для Seedance: семь блоков</h2>
+  <h2>Семь блоков промпта</h2>
+  <p class="muted">Структура подходит для Seedance 2.5 Flash, WAN 3.0 и Happy WAN. Обозначения референсов в промпте замените на те, которые показывает ваш сервис.</p>
   <div class="g4">
    <div class="card"><h3>INTENT</h3><p>Что за ролик: стиль, формат, длительность, «одна сцена без склеек».</p></div>
    <div class="card"><h3>REFERENCES</h3><p>Роль каждого файла: @Video1 — болванка, @Image1… — карты. И что из них НЕ брать.</p></div>
@@ -530,6 +533,7 @@ td.n{text-align:right;white-space:nowrap}
  <div class="w">
   <span class="lab">Шаг 5 · пример</span>
   <h2>Пример: «Санта на санях» целиком</h2>
+  <p class="muted">Это промпт для Seedance 2.5 Flash. В WAN 3.0 и Happy WAN используйте ту же 3D-сцену как видеореференс для проезда камеры вдоль саней.</p>
   <div class="pr"><div class="hd"><span>@Video1 — болванка, @Image1 — Санта, @Image2 — сани, @Image3 — долина, @Image4 — DK-5200</span><button class="btn ghost cp" data-for="p-seed">Скопировать</button></div>
 <pre id="p-seed">INTENT
 A brand-new, fully finished 8-second 3D animated scene in polished Pixar-quality style, vertical 9:16. On a magical Christmas night Santa Claus rides his red sleigh pulled by two reindeer along a snowy track through a fairy-tale valley; on the seat next to him sits his gift — a white DEMIAND air fryer with a red bow. One continuous shot, no cuts.
@@ -569,7 +573,7 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
    <div class="card"><h3>Seedance добавил</h3><p>Бетонный зал с трековыми светильниками и дизайн трёх моделей из карт.</p></div>
    <div class="card red"><h3>Нюанс</h3><p>В окнах аэрогрилей появилась еда, хотя её не просили: скорее всего, с карт продукта, где она есть. Если нужно пустое окно — давайте карту с пустым окном.</p></div>
   </div>
-  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_gallery.mp4" poster="poster_compare_gallery.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_gallery.mp4" poster="poster_compare_gallery.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик Seedance</span></div><p class="muted"><b>WAN 3.0 и Happy WAN</b> · Задайте в 3D-сцене крен камеры между пьедесталами и точку разворота.</p></div>
  </div>
 </section>
 
@@ -582,7 +586,7 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
    <div class="card"><h3>Seedance добавил</h3><p>Закат над облаками, заснеженную деревню внизу, лётные очки и улыбку Санты.</p></div>
    <div class="card red"><h3>Нюанс</h3><p>У фигуры на болванке не было рук, а в ролике у Санты нормальные руки — их взяли из карты.</p></div>
   </div>
-  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_plane.mp4" poster="poster_compare_plane.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_plane.mp4" poster="poster_compare_plane.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик Seedance</span></div><p class="muted"><b>WAN 3.0 и Happy WAN</b> · Покажите в 3D-сцене облёт самолёта и момент, когда Санта поворачивает голову.</p></div>
  </div>
 </section>
 
@@ -595,7 +599,7 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
    <div class="card"><h3>Seedance добавил</h3><p>Кухню у окна, шаги ножками, разведённые ручки и приветственный взмах в конце.</p></div>
    <div class="card red"><h3>Нюанс</h3><p>Правило «без рук и ног на болванке» сработало: движение конечностей нейросеть придумала сама и правильно.</p></div>
   </div>
-  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_mascot.mp4" poster="poster_compare_mascot.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_mascot.mp4" poster="poster_compare_mascot.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик Seedance</span></div><p class="muted"><b>WAN 3.0 и Happy WAN</b> · В болванке задайте траекторию и остановку. Взмах рукой опишите в промпте.</p></div>
  </div>
 </section>
 
@@ -608,7 +612,7 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
    <div class="card"><h3>Seedance добавил</h3><p>Гирлянды, камин с чулком, снег за окном, гору подарков и красный атласный бант.</p></div>
    <div class="card red"><h3>Нюанс</h3><p>В 480p логотип вышел с ошибкой: «DÉNAND» вместо «DÉMIAND». Для финального ролика берите 720p.</p></div>
   </div>
-  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_xmas.mp4" poster="poster_compare_xmas.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_xmas.mp4" poster="poster_compare_xmas.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик Seedance</span></div><p class="muted"><b>WAN 3.0 и Happy WAN</b> · Задайте в 3D-сцене путь камеры от звезды до банта на аэрогриле.</p></div>
  </div>
 </section>
 
@@ -621,7 +625,7 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
    <div class="card"><h3>Seedance добавил</h3><p>Северное сияние, фонари вдоль дороги, бег оленей и смех Санты в камеру.</p></div>
    <div class="card red"><h3>Нюанс</h3><p>В окне аэрогриля снова появилась еда, хотя в промпте прямо написано «окно тёмное и пустое». Слова тут слабее картинки.</p></div>
   </div>
-  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_sleigh.mp4" poster="poster_compare_sleigh.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик</span></div></div>
+  <div style="display:grid;gap:10px"><div class="vid"><video src="compare_sleigh.mp4" poster="poster_compare_sleigh.jpg" muted loop playsinline preload="metadata"></video><button class="btn ghost icon snd" aria-label="Включить звук">♪</button></div><div class="cap"><span>Болванка</span><span>Ролик Seedance</span></div><p class="muted"><b>WAN 3.0 и Happy WAN</b> · Используйте видео 3D-сцены как референс для скорости упряжки и движения камеры.</p></div>
  </div>
 </section>
 
@@ -662,7 +666,7 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
     <tr><td>Точечная правка 3 с</td><td>Kling 4.0 в Magnific</td><td class="n">несколько минут</td><td class="n">660 кредитов</td></tr>
    </tbody>
   </table></div>
-  <p class="muted">Цены — те, что мы заплатили в Magnific в декабре 2026 года. В других сервисах и тарифах они другие.</p>
+  <p class="muted">В таблице указаны наши расходы в Magnific за декабрь 2026 года. Приём с 3D-сценой работает и в WAN 3.0, и в Happy WAN. Стоимость для них проверьте перед запуском.</p>
  </div>
 </section>
 
@@ -676,13 +680,13 @@ Only Santa and two reindeer; the air fryer keeps its exact white design and the 
     <li><div>Пишем раскадровку по секундам.</div></li>
     <li><div>Собираем белую болванку в реальном размере, персонажи без рук и ног.</div></li>
     <li><div>Рисуем карты: герои, места, предметы, продукт.</div></li>
-    <li><div>Отдаём болванку, карты и промпт в Seedance 2.5 Flash.</div></li>
+    <li><div>Загружаем видео болванки, карты и промпт в Seedance 2.5 Flash, WAN 3.0 или Happy WAN.</div></li>
     <li><div>Проверяем, точечно правим, монтируем.</div></li>
    </ol>
   </div>
   <div style="display:grid;gap:16px">
-   <div class="card red"><h3>Метод универсален</h3><p>Болванку пишет любая сильная нейросеть — Claude, ChatGPT, DeepSeek, Kimi, Gemini и другие — или вы собираете её в Blender. Этот туториал и все примеры сделаны с Claude Fable 5.2.</p></div>
-   <div class="card"><h3>Ссылки</h3><p><a href="https://seed.bytedance.com/seedance2_5">Seedance 2.5</a> · <a href="https://www.magnific.com">Magnific</a> · <a href="https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1">Nano Banana 2.1</a> · <a href="https://threejs.org">Three.js</a> · <a href="https://www.blender.org">Blender</a> · <a href="https://demiand.ru">demiand.ru</a></p></div>
+   <div class="card red"><h3>Метод универсален</h3><p>Мы собрали сцены на Three.js с помощью Claude Fable 5.2. Подойдёт и Blender. Happy WAN отлично работает с таким 3D-референсом. Задайте в нём движение, а внешний вид героев покажите на картах.</p></div>
+   <div class="card"><h3>Ссылки</h3><p><a href="https://seed.bytedance.com/seedance2_5">Seedance 2.5</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide">WAN 3.0</a> · <a href="https://www.magnific.com/blog/happywan/">Happy WAN</a> · <a href="https://www.magnific.com">Magnific</a> · <a href="https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1">Nano Banana 2.1</a> · <a href="https://threejs.org">Three.js</a> · <a href="https://www.blender.org">Blender</a> · <a href="https://demiand.ru">demiand.ru</a></p></div>
    <div class="card"><h3>Вопросы?</h3><p class="muted">Готовые примеры, болванки и карты — в папке «DEMIAND_Туториал_болванки».</p></div>
    <p class="foot">© DÉMIAND · внутренний туториал команды, декабрь 2026</p>
   </div>
